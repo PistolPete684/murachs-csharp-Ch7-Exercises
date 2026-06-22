@@ -54,30 +54,32 @@ namespace InvoiceTotal
 
             }
 
-            
+            private string IsDecimal(string value, string name)
+            {
+                string msg = "";
+                if (!Decimal.TryParse(value, out _))
+                {
+                    msg = name + "must be a valid integer value.\n";
+                }
+                return msg;
             }
+
+            private string IsPresent(string value, string name)
+            {
+                string msg = "";
+                if (txtSubtotal.Text == "")
+                {
+                    msg = name + "must be entered to continue.\n";
+                }
+                return msg;
+            }
+
+
+    }
          
         }
 
-         private string IsDecimal(string value, string name)
-        {
-            string msg = "";
-            if (!Decimal.TryParse(value, out _))
-            {
-                msg = name + "must be a valid integer value.\n";
-            }
-            return msg;
-        }
 
-        private string IsPresent(string value, string name)
-        {
-            string msg = "";
-            if(txtSubtotal.Text == "")
-            {
-                msg = name + "must be entered to continue.\n";
-            }
-            return msg;
-        }
 
         private void btnExit_Click(object sender, EventArgs e)
         {
