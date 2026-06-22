@@ -11,8 +11,6 @@ namespace InvoiceTotal
         {
             try
             {
-
-
                 if (isValid())
                 {
                     decimal subtotal = Decimal.Parse(txtSubtotal.Text);
@@ -24,8 +22,6 @@ namespace InvoiceTotal
                     txtDiscountAmt.Text = discountAmt.ToString("c");
                     txtTotal.Text = invoiceTotal.ToString("c"); 
                 }
-
-
             }
             catch (Exception ex)
             {
@@ -36,13 +32,15 @@ namespace InvoiceTotal
                     ex.StackTrace, "Exception"
                     );
             }
+        }
 
-            private bool isValid()
-            {
-                bool validData = true;
-                string errorMessage = "";
+        private bool isValid()
+        {
+            bool validData = true;
+            string errorMessage = "";
 
-                errorMessage += IsPresent(txtSubtotal.Text, "Subtotal");
+            errorMessage += IsPresent(txtSubtotal.Text, "Subtotal");
+            errorMessage += IsDecimal(txtSubtotal.Text, "Subtotal");
 
             if (errorMessage != "")
             {
@@ -50,33 +48,27 @@ namespace InvoiceTotal
                 MessageBox.Show(errorMessage, "Entry Error");
             }
 
-               return validData;
+            return validData;
+        }
 
-            }
-
-            private string IsDecimal(string value, string name)
+        private string IsDecimal(string value, string name)
+        {
+            string msg = "";
+            if (!Decimal.TryParse(value, out _))
             {
-                string msg = "";
-                if (!Decimal.TryParse(value, out _))
-                {
-                    msg = name + "must be a valid integer value.\n";
-                }
-                return msg;
+                msg = name + " must be a valid integer value.\n";
             }
+            return msg;
+        }
 
-            private string IsPresent(string value, string name)
+        private string IsPresent(string value, string name)
+        {
+            string msg = "";
+            if (txtSubtotal.Text == "")
             {
-                string msg = "";
-                if (txtSubtotal.Text == "")
-                {
-                    msg = name + "must be entered to continue.\n";
-                }
-                return msg;
+                msg = name + " must be entered to continue.\n";
             }
-
-
-    }
-         
+            return msg;
         }
 
 
