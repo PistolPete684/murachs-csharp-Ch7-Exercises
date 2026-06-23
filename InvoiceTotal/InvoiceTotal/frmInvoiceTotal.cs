@@ -1,3 +1,5 @@
+using System.Xml.Linq;
+
 namespace InvoiceTotal
 {
     public partial class frmInvoiceTotal : Form
@@ -41,6 +43,7 @@ namespace InvoiceTotal
 
             errorMessage += IsPresent(txtSubtotal.Text, "Subtotal");
             errorMessage += IsDecimal(txtSubtotal.Text, "Subtotal");
+            errorMessage += ValidRange(txtSubtotal.Text, "Subtotal");
 
             if (errorMessage != "")
             {
@@ -67,6 +70,22 @@ namespace InvoiceTotal
             if (txtSubtotal.Text == "")
             {
                 msg = name + " must be entered to continue.\n";
+            }
+            return msg;
+        }
+
+        private string ValidRange(string value, string name)
+        {
+            decimal subtotal = Convert.ToDecimal(txtSubtotal.Text);
+            string msg = "";
+            if (subtotal <= 0)
+            {
+                msg = name + " must be greater than 0.\n";
+ 
+
+            } else if (subtotal >= 10000)
+            {
+                msg = name + " must be less than 10,000.\n";
             }
             return msg;
         }
