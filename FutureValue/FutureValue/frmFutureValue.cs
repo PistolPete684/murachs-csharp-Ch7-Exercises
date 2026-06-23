@@ -9,17 +9,35 @@ namespace FutureValue
 
         private void btnCalculate_Click(object sender, EventArgs e)
         {
-            decimal monthlyInvestment = Convert.ToDecimal(txtMonthlyInvestment.Text);
-            decimal yearlyInterestRate = Convert.ToDecimal(txtInterestRate.Text);
-            int years = Convert.ToInt32(txtYears.Text);
+            try
+            {
+                decimal monthlyInvestment = Convert.ToDecimal(txtMonthlyInvestment.Text);
+                decimal yearlyInterestRate = Convert.ToDecimal(txtInterestRate.Text);
+                int years = Convert.ToInt32(txtYears.Text);
 
-            int months = years * 12;
-            decimal monthlyInterestRate = yearlyInterestRate / 12 / 100;
+                int months = years * 12;
+                decimal monthlyInterestRate = yearlyInterestRate / 12 / 100;
 
-            decimal futureValue = CalculateFutureValue(monthlyInvestment, months, monthlyInterestRate);
+                decimal futureValue = CalculateFutureValue(monthlyInvestment, months, monthlyInterestRate);
 
-            txtFutureValue.Text = futureValue.ToString("c");
-            txtMonthlyInvestment.Focus();
+                txtFutureValue.Text = futureValue.ToString("c");
+                txtMonthlyInvestment.Focus();
+            }
+            catch (FormatException)
+            {
+
+                MessageBox.Show(
+                    "The format is whack yo'",
+                    "Check your formatting fool"
+                    );
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show(
+                    "Oh my goodness, it's overflowing!!!",
+                    "Overflow Error"
+                    );
+            }
         }
 
         private static decimal CalculateFutureValue(decimal monthlyInvestment, int months, decimal monthlyInterestRate)
