@@ -38,6 +38,14 @@ namespace FutureValue
                     "Overflow Error"
                     );
             }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    ex.Message + "\n" +
+                    ex.GetType().ToString() + "\n" +
+                    ex.StackTrace, "Exception"
+                    );
+            }
         }
 
         private static decimal CalculateFutureValue(decimal monthlyInvestment, int months, decimal monthlyInterestRate)
