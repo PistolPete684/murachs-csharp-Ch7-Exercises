@@ -11,33 +11,36 @@ namespace FutureValue
         {
             try
             {
-                decimal monthlyInvestment = Convert.ToDecimal(txtMonthlyInvestment.Text);
-                decimal yearlyInterestRate = Convert.ToDecimal(txtInterestRate.Text);
-                int years = Convert.ToInt32(txtYears.Text);
+                if (IsValidData())
+                {
+                    decimal monthlyInvestment = Convert.ToDecimal(txtMonthlyInvestment.Text);
+                    decimal yearlyInterestRate = Convert.ToDecimal(txtInterestRate.Text);
+                    int years = Convert.ToInt32(txtYears.Text);
 
-                int months = years * 12;
-                decimal monthlyInterestRate = yearlyInterestRate / 12 / 100;
+                    int months = years * 12;
+                    decimal monthlyInterestRate = yearlyInterestRate / 12 / 100;
 
-                decimal futureValue = CalculateFutureValue(monthlyInvestment, months, monthlyInterestRate);
+                    decimal futureValue = CalculateFutureValue(monthlyInvestment, months, monthlyInterestRate);
 
-                txtFutureValue.Text = futureValue.ToString("c");
-                txtMonthlyInvestment.Focus();
+                    txtFutureValue.Text = futureValue.ToString("c");
+                    txtMonthlyInvestment.Focus(); 
+                }
             }
-            catch (FormatException)
-            {
+            //catch (FormatException)
+            //{
 
-                MessageBox.Show(
-                    "The format is whack yo'",
-                    "Check your formatting fool"
-                    );
-            }
-            catch (OverflowException)
-            {
-                MessageBox.Show(
-                    "Oh my goodness, it's overflowing!!!",
-                    "Overflow Error"
-                    );
-            }
+            //    MessageBox.Show(
+            //        "The format is whack yo'",
+            //        "Check your formatting fool"
+            //        );
+            //}
+            //catch (OverflowException)
+            //{
+            //    MessageBox.Show(
+            //        "Oh my goodness, it's overflowing!!!",
+            //        "Overflow Error"
+            //        );
+            //}
             catch (Exception ex)
             {
                 MessageBox.Show(
@@ -62,6 +65,67 @@ namespace FutureValue
             return futureValue;
         }
 
+        private bool IsValidData()
+        {
+            bool isValid = true;
+            string errorMessage = "";
+
+            // txtMonthlyInvestment
+            errorMessage += IsDecimal(txtMonthlyInvestment.Text, "Monthly Investment");
+            errorMessage += IsWithinRange(txtMonthlyInvestment.Text, "Monthly Investment", 1, 1000);
+
+            // txtInterstRate
+            errorMessage += IsDecimal(txtInterestRate.Text, "Interest Rate");
+            errorMessage += IsWithinRange(txtInterestRate.Text, "Interest Rate", 0, 10);
+
+            // txtYears
+            errorMessage += IsInt32(txtYears.Text, "Years");
+            errorMessage += IsWithinRange(txtYears.Text, "Years", 1, 100);
+
+            if(errorMessage != "")
+            {
+                isValid = false;
+                MessageBox.Show(errorMessage, "Entry Error");
+            }
+
+            return isValid;
+        }
+
+        private string IsDecimal(string value, string name)
+        {
+            string msg = "";
+            if (!Decimal.TryParse(value, out _))
+            {
+                msg = name + " must be a valid decimal value.\n";
+            }
+            return msg;
+        }
+
+        private string IsInt32(string value, string name)
+        {
+            string msg = "";
+            if (!Int32.TryParse(value, out _))
+            {
+                msg = name + " must be a whole number\n";
+            }
+
+            return msg;
+        }
+
+        private string IsWithinRange(string value, string name, decimal min, decimal max)
+        {
+            string msg = "";
+            if (Decimal.TryParse(value, out decimal number))
+            {
+                if (number < min || number > max)
+                {
+                    msg = name + " must be between " + min + " and " + max + ".\n";
+                }
+            }
+
+            return msg;
+        }
+
         private void btnExit_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -71,5 +135,8 @@ namespace FutureValue
         {
             txtFutureValue.Text = "";
         }
+
+
+
     }
 }
