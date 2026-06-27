@@ -57,6 +57,8 @@ namespace FutureValue
                             * (1 + monthlyInterestRate);
             }
 
+            //throw new Exception("Danger Will Robinson: Unknown error");
+
             return futureValue;
         }
 
